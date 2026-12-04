@@ -1,0 +1,12 @@
+#!/bin/bash
+day=$(printf "%02d\n" $1)
+
+dir="day$day"
+
+cp -r day_template/ "$dir"
+
+touch "$dir/real.txt"
+
+sed -i -e 's/XX/'"$day"'/g' "$dir/go.mod"
+
+go work use "$dir"

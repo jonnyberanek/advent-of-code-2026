@@ -4,6 +4,8 @@ import (
 	"bufio"
 	"log"
 	"os"
+	"path/filepath"
+	"runtime"
 )
 
 func assertNull(e error) {
@@ -12,10 +14,12 @@ func assertNull(e error) {
 	}
 }
 
-// Hello returns a greeting for the named person.
 func ParseLines(filename string) []string {
-	// Return a greeting that embeds the name in a message.
-	file, err := os.Open(filename)
+	
+	// Could be hacky, but simple for now
+	_, caller, _, _ := runtime.Caller(1)
+	file, err := os.Open(filepath.Join(filepath.Dir(caller), filename))
+	
 	assertNull(err)
 	defer file.Close()
 
